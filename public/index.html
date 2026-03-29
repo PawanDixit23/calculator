@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main calculator container -->
+    <div class="calculator">
+        
+        <!-- Mode toggle buttons: Basic / Scientific -->
+        <div class="mode-toggle">
+            <button id="basicBtn" class="mode-btn active" onclick="showBasic()">Basic</button>
+            <button id="scientificBtn" class="mode-btn" onclick="showScientific()">Scientific</button>
+        </div>
+        
+        <!-- Display screen for results -->
+        <input type="text" id="display">
+        
+        <!-- ============================================ -->
+        <!-- BASIC CALCULATOR VIEW -->
+        <!-- Supports: +, -, *, /, ., C, DEL -->
+        <!-- ============================================ -->
+        <div id="basicCalc" class="calc-view">
+            <div class="row">
+                <button class="num" onclick="appendValue('7')">7</button>
+                <button class="num" onclick="appendValue('8')">8</button>
+                <button class="num" onclick="appendValue('9')">9</button>
+                <button class="op" onclick="appendValue('/')">/</button>
+            </div>
+            <div class="row">
+                <button class="num" onclick="appendValue('4')">4</button>
+                <button class="num" onclick="appendValue('5')">5</button>
+                <button class="num" onclick="appendValue('6')">6</button>
+                <button class="op" onclick="appendValue('*')">×</button>
+            </div>
+            <div class="row">
+                <button class="num" onclick="appendValue('1')">1</button>
+                <button class="num" onclick="appendValue('2')">2</button>
+                <button class="num" onclick="appendValue('3')">3</button>
+                <button class="op" onclick="appendValue('-')">-</button>
+            </div>
+            <div class="row">
+                <button class="num" onclick="appendValue('0')">0</button>
+                <button class="num" onclick="appendValue('.')">.</button>
+                <button onclick="calculate()">=</button>
+                <button class="op" onclick="appendValue('+')">+</button>
+            </div>
+            <div class="row">
+                <button class="func" onclick="clearAll()">C</button>
+                <button class="func" onclick="deleteLast()">DEL</button>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- SCIENTIFIC CALCULATOR VIEW -->
+        <!-- Supports: trigonometry, logarithms, constants -->
+        <!-- ============================================ -->
+        <div id="scientificCalc" class="calc-view hidden">
+            <!-- Math constants row: π, e -->
+            <div class="row">
+                <button class="sci" onclick="appendValue('Math.PI')">π</button>
+                <button class="sci" onclick="appendValue('Math.E')">e</button>
+                <button class="sci" onclick="appendValue('Math.sqrt(')">√</button>
+                <button class="sci" onclick="appendValue('**')">x^y</button>
+            </div>
+            <!-- Trigonometry row: sin, cos, tan, log -->
+            <div class="row">
+                <button class="sci" onclick="appendValue('Math.sin(')">sin</button>
+                <button class="sci" onclick="appendValue('Math.cos(')">cos</button>
+                <button class="sci" onclick="appendValue('Math.tan(')">tan</button>
+                <button class="sci" onclick="appendValue('Math.log10(')">log</button>
+            </div>
+            <!-- Inverse trigonometry row: sin⁻¹, cos⁻¹, tan⁻¹, ln -->
+            <div class="row">
+                <button class="sci" onclick="appendValue('Math.asin(')">sin⁻¹</button>
+                <button class="sci" onclick="appendValue('Math.acos(')">cos⁻¹</button>
+                <button class="sci" onclick="appendValue('Math.atan(')">tan⁻¹</button>
+                <button class="sci" onclick="appendValue('Math.log(')">ln</button>
+            </div>
+            <!-- Advanced functions row: n!, eˣ, |x|, x² -->
+            <div class="row">
+                <button class="sci" onclick="factorial()">n!</button>
+                <button class="sci" onclick="appendValue('Math.exp(')">eˣ</button>
+                <button class="sci" onclick="appendValue('Math.abs(')">|x|</button>
+                <button class="sci" onclick="appendValue('Math.pow(')">x²</button>
+            </div>
+            <!-- Parentheses and utilities row -->
+            <div class="row">
+                <button class="num" onclick="appendValue('(')">(</button>
+                <button class="num" onclick="appendValue(')')">)</button>
+                <button class="num" onclick="appendValue('1/')">1/x</button>
+                <button class="num" onclick="percentage()">%</button>
+            </div>
+            <!-- Number pad and basic operators -->
+            <div class="row">
+                <button class="num" onclick="appendValue('7')">7</button>
+                <button class="num" onclick="appendValue('8')">8</button>
+                <button class="num" onclick="appendValue('9')">9</button>
+                <button class="op" onclick="appendValue('/')">/</button>
+            </div>
+            <div class="row">
+                <button class="num" onclick="appendValue('4')">4</button>
+                <button class="num" onclick="appendValue('5')">5</button>
+                <button class="num" onclick="appendValue('6')">6</button>
+                <button class="op" onclick="appendValue('*')">×</button>
+            </div>
+            <div class="row">
+                <button class="num" onclick="appendValue('1')">1</button>
+                <button class="num" onclick="appendValue('2')">2</button>
+                <button class="num" onclick="appendValue('3')">3</button>
+                <button class="op" onclick="appendValue('-')">-</button>
+            </div>
+            <div class="row">
+                <button class="num" onclick="appendValue('0')">0</button>
+                <button class="num" onclick="appendValue('.')">.</button>
+                <button onclick="calculate()">=</button>
+                <button class="op" onclick="appendValue('+')">+</button>
+            </div>
+            <!-- Clear and delete buttons -->
+            <div class="row">
+                <button class="func" onclick="clearAll()">C</button>
+                <button class="func" onclick="deleteLast()">DEL</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Calculator logic -->
+    <script src="script.js"></script>
+</body>
+</html>

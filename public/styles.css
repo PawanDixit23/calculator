@@ -1,0 +1,165 @@
+/* ============================================
+   Base Reset Styles
+   Remove default margins and padding
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   Body Styles
+   Center calculator on dark gradient background
+   ============================================ */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #1a1a2e;
+    font-family: Arial, sans-serif;
+}
+
+/* ============================================
+   Calculator Container
+   Dark themed card with rounded corners
+   ============================================ */
+.calculator {
+    background: #16213e;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 320px;
+}
+
+/* ============================================
+   Mode Toggle Buttons
+   Basic/Scientific switcher
+   ============================================ */
+.mode-toggle {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #1f4068;
+    color: #fff;
+    transition: all 0.2s;
+}
+
+.mode-btn.active {
+    background: #e94560;
+}
+
+/* ============================================
+   Display Screen
+   Large input field for showing results
+   ============================================ */
+#display {
+    width: 100%;
+    height: 60px;
+    margin-bottom: 15px;
+    padding: 15px;
+    font-size: 28px;
+    text-align: right;
+    border: none;
+    border-radius: 8px;
+    background: #0f3460;
+    color: #fff;
+}
+
+/* ============================================
+   View Toggle Classes
+   Show/hide calculator modes
+   ============================================ */
+.calc-view {
+    display: block;
+}
+
+.calc-view.hidden {
+    display: none;
+}
+
+/* ============================================
+   Button Row Layout
+   Grid layout for buttons
+   ============================================ */
+.row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+/* ============================================
+   Base Button Styles
+   Common styles for all buttons
+   ============================================ */
+button {
+    flex: 1;
+    height: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #1f4068;
+    color: #fff;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #2a5298;
+}
+
+/* ============================================
+   Number Buttons
+   Darker background for number keys
+   ============================================ */
+button.num {
+    background: #2d4059;
+}
+
+/* ============================================
+   Operator Buttons
+   Red accent color for operators (+, -, *, /)
+   ============================================ */
+button.op {
+    background: #e94560;
+}
+
+button.op:hover {
+    background: #ff6b6b;
+}
+
+/* ============================================
+   Scientific Function Buttons
+   Purple accent for scientific functions
+   ============================================ */
+button.sci {
+    background: #533483;
+    font-size: 14px;
+}
+
+button.sci:hover {
+    background: #6b44a8;
+}
+
+/* ============================================
+   Function Buttons
+   Blue accent for C and DEL
+   ============================================ */
+button.func {
+    background: #4169e1;
+}
+
+button.func:hover {
+    background: #5a7fd6;
+}
